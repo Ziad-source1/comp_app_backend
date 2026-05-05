@@ -13,11 +13,11 @@ export const getReviews = async (req, res, next) => {
   try {
     const id = req.query.id;
     const rows = id == "%"
-      ? await runQuery("SELECT * FROM review WHERE id LIKE ?", [id])
-      : await runQuery("SELECT * FROM review WHERE id = ?", [id]);
-      if (id !== "%" && rows.length === 0) {
-      return res.status(404).json({ Status: "Not Found", Message: `Record Id [${id}] not found` });
-    }
+      ? await runQuery("SELECT * FROM review WHERE game_id LIKE ?", [id])
+      : await runQuery("SELECT * FROM review WHERE game_id = ?", [id]);
+    //   if (id !== "%" && rows.length === 0) {
+    //   return res.status(404).json({ Status: "Not Found", Message: `Record Id [${id}] not found` });
+    // }
     res.json(rows);
   } catch (err) { next(err); }
 };
@@ -25,10 +25,10 @@ export const getReviews = async (req, res, next) => {
 // POST /reviews
 export const createReview = async (req, res, next) => {
   try {
-    const { order_id, rating, comment } = req.body;
+    const { order_id, rating, comment, game_id } = req.body;
     const result = await runQuery(
-      "INSERT INTO review (order_id, rating, comment, created_at) VALUES (?,?,?,?)",
-      [order_id, rating, comment, new Date()]
+      "INSERT INTO review (order_id, rating, comment, game_id, created_at) VALUES (?,?,?,?,?)",
+      [order_id, rating, comment, game_id, new Date()]
     );
     res.json({ Status: "OK", Message: "Record Added Successfully with Id " + result.insertId });
   } catch (err) { next(err); }
@@ -38,7 +38,7 @@ export const createReview = async (req, res, next) => {
 export const deleteReview = async (req, res, next) => {
   try {
     const id = req.query.id;
-    await runQuery("DELETE FROM review WHERE id = ?", [id]);
+    await runQuery("DELETE FROM review WHERE game_id = ?", [id]);
     res.json({ Status: "OK", Message: "Record Id [" + id + "] deleted Successfully" });
   } catch (err) { next(err); }
 };
