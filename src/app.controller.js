@@ -13,6 +13,7 @@ import disputeRouter from "./modules/dispute/dispute.controller.js";
 
 export const bootstrap = () => {
   const app = express();
+  app.set("etag", false);
 
   // -----------------------------
   // Middlewares

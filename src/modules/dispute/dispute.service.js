@@ -47,10 +47,10 @@ export const deletedispute = async (req, res, next) => {
 export const updatedispute = async (req, res, next) => {
   try {
     const id = req.query.id;
-    const { dispute_status } = req.body;
+    const { dispute_status, reason } = req.body;
     await runQuery(
-      "UPDATE dispute SET  dispute_status=? WHERE id=?",
-      [dispute_status, id]
+      "UPDATE dispute SET dispute_status=?, reason=? WHERE id=?",
+      [dispute_status, reason, id]
     );
     res.json({ Status: "OK", Message: "Record Id [" + id + "] is Updated Successfully" });
   } catch (err) { next(err); }
